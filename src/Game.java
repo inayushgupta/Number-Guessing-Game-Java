@@ -9,32 +9,36 @@
 // sending him winning notice
 
 
+import Types.Settings;
 import java.util.Scanner;
 
 public class Game {
-    Scanner input = new Scanner(System.in);
-    ProcessSettings processSettings = new ProcessSettings("nameoffile");
-    Settings settings = processSettings.returnValues();
 
-    GameFunctions gamefunction = new GameFunctions(
-            settings.low,
-            settings.high,
-            settings.inputtries,
-            settings.usertries,
-            input
-    );
+    Scanner inputStream;
+    Settings settings;
 
-    public int gameloop() {
+    public Game(Scanner input, Settings settings) {
+        this.inputStream = input;
+        this.settings = settings;
+    }
+
+    public void startGame() {
+
         int win = 0;
         int lose = 0;
+
+        GameFunctions gamefunction = new GameFunctions(
+                settings.getLow(),
+                settings.getHigh(),
+                settings.getInputtries(),
+                settings.getUsertries(),
+                inputStream
+        );
 
         while (true) {
             int number = gamefunction.guess();
             System.out.println(number);
             boolean decision = gamefunction.playgame(number);
-
-            System.out.printf("this is the decision");
-            System.out.println(decision);
 
             if (decision) {
                 win++;
@@ -45,6 +49,7 @@ public class Game {
             gamefunction.showresult(decision, win, lose);
 
             System.out.println("Should we countine? yes/type anything");
+
             if (!gamefunction.shouldcontinue()) {
                 System.out.println("bye!");
                 System.exit(0);
@@ -55,8 +60,18 @@ public class Game {
     }
 
     public static void main(String args[]) {
-        Game game = new Game();
-        game.gameloop();
+
+        ProcessSettings processSettings = new ProcessSettings("this_is_some_file");
+
+
+        Settings gameSettings = processSettings.returnValues();
+        Scanner inputStream = new Scanner(System.in);
+
+
+        Game game = new Game(inputStream, gameSettings);
+
+        game.startGame();
+
     }
 
 }

@@ -19,30 +19,34 @@ public class GameFunctions {
 
     public int guess() {
         double random = Math.random();
-        double rangecompress = (double) low + (random * (double) high + 1);
+        double rangecompress = (double) low + (random * (double) (high-low+1));
         return (int) rangecompress;
     }
 
-    Integer takeinput() throws MaximumTriesReached {
-
+    public Integer takeinput() throws MaximumTriesReached {
         Integer number = null;
-        int done = 0;
 
-        while (true) {
+        for (int i = 0; i < inputtries; i++) {
+
+            System.out.print("Enter Your Guess:");
+            String userInput = input.nextLine();
+
+            // try parsing to int
             try {
-                number = input.nextInt();
-            } catch (InputMismatchException e) {
-
-                if (inputtries == done) {
-                    System.out.println("Tries Exhausted! Quitting");
-                    throw new MaximumTriesReached("Tries Reached");
-                }
-                System.out.printf("Wrong Input Format! Tires Left: %d", inputtries - done);
-                continue;
+                number = Integer.parseInt(userInput);
+                break;
+            } catch (NumberFormatException e) {
+                System.out.println("Not a Valid Input!");
+                System.out.println("Retrying...");
             }
-            return number;
         }
+
+        if (number == null) {
+            throw new MaximumTriesReached("No More Tries Left.");
+        }
+        return number;
     }
+
 
     public int evaluate(int userguess, int realguess) {
         if ((userguess < this.low) || (userguess > this.high)) {
@@ -64,8 +68,6 @@ public class GameFunctions {
         Integer userguess = null;
 
         for (int i = 0; i < usertries; i++) {
-            System.out.print("Guess the number:");
-
             try {
                 userguess = takeinput();
             } catch (MaximumTriesReached e) {
@@ -103,19 +105,12 @@ public class GameFunctions {
 
     public void showresult(boolean result, int win, int lose) {
         System.out.println("-------------------");
-        if (result) {
-            System.out.println("you won!");
-        } else {
-            System.out.println("you lose!");
-        }
-
         System.out.printf("WIN: %d | LOSE: %d", win, lose);
-
         System.out.println("-------------------");
     }
 
     public boolean shouldcontinue() {
-        String decision = input.next();
+        String decision = input.nextLine();
         if (decision.contains("yes")) {
             return true;
         }

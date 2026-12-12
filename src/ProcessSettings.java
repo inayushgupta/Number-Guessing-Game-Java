@@ -1,3 +1,5 @@
+import Types.Settings;
+
 public class ProcessSettings {
 
     String filename;
@@ -7,9 +9,7 @@ public class ProcessSettings {
     }
 
     public Settings returnValues() {
-
         // future update
-
         return new Settings(1, 100, 3, 10);
     }
 
